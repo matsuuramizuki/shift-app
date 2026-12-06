@@ -12,15 +12,26 @@ interface DayRibbonProps {
 
 type RibbonStyle = CSSProperties & { "--from": string; "--to": string };
 
-const DAY_MINUTES = 24 * 60;
+/** The ribbon spans the shop's opening hours, 9:00–22:00. */
+export const RIBBON_START_HOUR = 9;
+export const RIBBON_END_HOUR = 22;
+const OPEN = RIBBON_START_HOUR * 60;
+const CLOSE = RIBBON_END_HOUR * 60;
+const SPAN = CLOSE - OPEN;
 
-/** A 0:00–24:00 track with the shift drawn on it, so a day's working hours read at a glance. */
+/** Where an hour falls on the ribbon, as a percentage from its start. */
+export function ribbonPosition(hour: number) {
+  return ((hour * 60 - OPEN) / SPAN) * 100;
+}
+
+/** A 9:00–22:00 track with the shift drawn on it, so a day's working hours read at a glance. */
 export function DayRibbon({ startTime, endTime, orientation = "vertical", tentative = false, className = "" }: DayRibbonProps) {
-  const start = Math.min(Math.max(timeToMinutes(startTime), 0), DAY_MINUTES);
-  const end = Math.min(Math.max(timeToMinutes(endTime), start), DAY_MINUTES);
+  // Times outside opening hours are pinned to the ribbon's ends.
+  const start = Math.min(Math.max(timeToMinutes(startTime), OPEN), CLOSE);
+  const end = Math.min(Math.max(timeToMinutes(endTime), start), CLOSE);
   const style: RibbonStyle = {
-    "--from": `${(start / DAY_MINUTES) * 100}%`,
-    "--to": `${((DAY_MINUTES - end) / DAY_MINUTES) * 100}%`,
+    "--from": `${((start - OPEN) / SPAN) * 100}%`,
+    "--to": `${((CLOSE - end) / SPAN) * 100}%`,
   };
 
   return (

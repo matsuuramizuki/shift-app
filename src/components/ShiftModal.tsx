@@ -5,7 +5,9 @@ import styles from "@/app/page.module.css";
 import type { Shift, Settings } from "@/lib/store";
 import { calculateSalary } from "@/lib/calc";
 import { BottomSheet } from "./BottomSheet";
-import { DayRibbon } from "./DayRibbon";
+import { DayRibbon, ribbonPosition } from "./DayRibbon";
+
+const SCALE_HOURS = [9, 12, 15, 18, 22];
 
 interface ShiftModalProps {
   date: Date | null;
@@ -117,7 +119,9 @@ export function ShiftModal({ date, shift, settings, onClose, onSave, onDelete }:
       <div className={styles.shiftPreview} aria-live="polite">
         <DayRibbon startTime={startTime || "00:00"} endTime={preview.error ? startTime || "00:00" : endTime || "00:00"} tentative={isTentative} orientation="horizontal" />
         <div className={styles.shiftPreviewScale} aria-hidden="true">
-          <span>0</span><span>6</span><span>12</span><span>18</span><span>24</span>
+          {SCALE_HOURS.map(hour => (
+            <span key={hour} style={{ left: `${ribbonPosition(hour)}%` }}>{hour}時</span>
+          ))}
         </div>
         <p className={styles.shiftPreviewText}>
           {preview.error
