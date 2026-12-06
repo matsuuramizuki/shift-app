@@ -74,9 +74,9 @@ interface CustomTooltipProps {
 }
 
 const TREND_LEGEND = [
-  { label: '手取り', color: '#6C5CE7' },
-  { label: '手当', color: '#00C48C' },
-  { label: '天引き', color: '#FF4757' },
+  { label: '手取り', color: 'var(--trend-net)' },
+  { label: '手当', color: 'var(--trend-allowance)' },
+  { label: '天引き', color: 'var(--trend-deduction)' },
 ];
 
 /** Pull the clicked item out of a Recharts click event (chart-level or shape-level). */
@@ -457,9 +457,9 @@ export function AnalysisView({ shifts }: Props) {
       }
     };
 
-    addGroup(mEarnedHours, mFutureHours, '午前', '#FF8A00');
-    addGroup(aEarnedHours, aFutureHours, '午後', '#00C48C');
-    addGroup(nEarnedHours, nFutureHours, '夜間', '#6C5CE7');
+    addGroup(mEarnedHours, mFutureHours, '午前', 'var(--tod-morning)');
+    addGroup(aEarnedHours, aFutureHours, '午後', 'var(--tod-afternoon)');
+    addGroup(nEarnedHours, nFutureHours, '夜間', 'var(--tod-night)');
 
     const dayOfWeekData: DayOfWeekData[] = dayNames.map((name, i) => ({
       name,
@@ -591,18 +591,18 @@ export function AnalysisView({ shifts }: Props) {
         <StatCard
           label={subTab === 'monthly' ? '当月の総額' : '累計給与'}
           value={`¥${(subTab === 'monthly' ? totalEarnings : displayEarnings).toLocaleString()}`}
-          detail={subTab === 'monthly' && `${diffEarnings >= 0 ? '+' : ''}¥${diffEarnings.toLocaleString()}`}
+          detail={subTab === 'monthly' && `前月比 ${diffEarnings >= 0 ? '+' : '−'}¥${Math.abs(diffEarnings).toLocaleString()}`}
         />
         <StatCard
           label={subTab === 'monthly' ? '当月の総労働時間' : '累計労働時間'}
           value={<>{(subTab === 'monthly' ? totalHours : displayHours).toFixed(1)}<span className={styles.valueUnit}>h</span></>}
-          valueStyle={{ color: 'var(--secondary)' }}
-          detail={subTab === 'monthly' && `${diffHours >= 0 ? '+' : ''}${diffHours.toFixed(1)}h`}
+          
+          detail={subTab === 'monthly' && `前月比 ${diffHours >= 0 ? '+' : '−'}${Math.abs(diffHours).toFixed(1)}h`}
         />
       </div>
 
       <div className={styles.chartContainer}>
-        <h3 className={styles.chartTitle}>{subTab === 'monthly' ? '月間曜日別シフト回数' : '通算曜日別シフト回数'}</h3>
+        <h3 className={styles.chartTitle}>曜日ごとのシフト回数</h3>
         <div className={styles.chartTapTarget} style={{ height: 200 }}>
           <button
             type="button"
@@ -617,8 +617,8 @@ export function AnalysisView({ shifts }: Props) {
               margin={{ top: 10, right: 20, left: -20, bottom: 0 }} 
               onClick={weekdayHandlers.onChartClick}
             >
-              <XAxis dataKey="name" tick={{ fill: "var(--chart-axis)", fontSize: 11, fontWeight: 600 }} axisLine={false} tickLine={false} />
-              <YAxis tick={{ fill: "var(--chart-axis)", fontSize: 11, fontWeight: 600 }} width={40} axisLine={false} tickLine={false} allowDecimals={false} />
+              <XAxis dataKey="name" tick={{ fill: "var(--chart-axis)", fontSize: 11, fontWeight: 600, fontFamily: 'var(--font-figure-stack)' }} axisLine={false} tickLine={false} />
+              <YAxis tick={{ fill: "var(--chart-axis)", fontSize: 11, fontWeight: 600, fontFamily: 'var(--font-figure-stack)' }} width={40} axisLine={false} tickLine={false} allowDecimals={false} />
               {!usesCompactCharts && <Tooltip cursor={{ fill: 'var(--chart-cursor)' }} content={<CustomTooltip totals={tooltipTotals} />} />}
               {subTab === 'monthly' && !isViewingPastMonth ? (
                 <>
@@ -664,7 +664,7 @@ export function AnalysisView({ shifts }: Props) {
       </div>
 
       <div className={styles.chartContainer}>
-        <h3 className={styles.chartTitle}>{subTab === 'monthly' ? '月間時間帯別シフト割合 (時間)' : '通算時間帯別シフト割合 (時間)'}</h3>
+        <h3 className={styles.chartTitle}>時間帯ごとの勤務時間</h3>
         {hasTimeOfDayData ? (
           <div className={styles.chartTapTarget}>
             <button
@@ -696,7 +696,7 @@ export function AnalysisView({ shifts }: Props) {
 
       {subTab === 'monthly' && (
         <div className={styles.chartContainer}>
-          <h3 className={styles.chartTitle}>過去６ヶ月推移</h3>
+          <h3 className={styles.chartTitle}>過去6か月の給与</h3>
           <div className={styles.chartTapTarget} style={{ height: 250 }}>
             <button
               type="button"
@@ -711,8 +711,8 @@ export function AnalysisView({ shifts }: Props) {
                 margin={{ top: 10, right: 20, left: -10, bottom: 0 }} 
                 onClick={trendHandlers.onChartClick}
               >
-                <XAxis dataKey="name" tick={{ fill: "var(--chart-axis)", fontSize: 11, fontWeight: 600 }} axisLine={false} tickLine={false} />
-                <YAxis tick={{ fill: "var(--chart-axis)", fontSize: 11, fontWeight: 600 }} width={50} axisLine={false} tickLine={false} tickFormatter={(val) => val === 0 ? "0" : val >= 1000 ? `¥${val/1000}k` : `¥${val}`} />
+                <XAxis dataKey="name" tick={{ fill: "var(--chart-axis)", fontSize: 11, fontWeight: 600, fontFamily: 'var(--font-figure-stack)' }} axisLine={false} tickLine={false} />
+                <YAxis tick={{ fill: "var(--chart-axis)", fontSize: 11, fontWeight: 600, fontFamily: 'var(--font-figure-stack)' }} width={50} axisLine={false} tickLine={false} tickFormatter={(val) => val === 0 ? "0" : val >= 1000 ? `¥${val/1000}k` : `¥${val}`} />
                 {!usesCompactCharts && <Tooltip cursor={{ fill: 'var(--chart-cursor)' }} content={<CustomTooltip totals={tooltipTotals} />} />}
                 <Legend content={() => (
                   <ul style={{ display: 'flex', justifyContent: 'center', listStyle: 'none', padding: 0, margin: 0, fontSize: '11px', gap: '16px', fontWeight: 600, color: 'var(--text-muted)' }}>
@@ -724,12 +724,12 @@ export function AnalysisView({ shifts }: Props) {
                     ))}
                   </ul>
                 )} />
-                <Bar dataKey="netBaseEarned" name="手取り(確定)" stackId="a" fill="#6C5CE7" />
-                <Bar dataKey="allowanceEarned" name="手当(確定)" stackId="a" fill="#00C48C" />
-                <Bar dataKey="deductionEarned" name="天引き(確定)" stackId="a" fill="#FF4757" radius={hasFutureTrendData ? [0, 0, 0, 0] : [6, 6, 0, 0]} />
-                <Bar dataKey="netBaseFuture" name="手取り(予定)" stackId="a" fill="#6C5CE7" fillOpacity={0.5} />
-                <Bar dataKey="allowanceFuture" name="手当(予定)" stackId="a" fill="#00C48C" fillOpacity={0.5} />
-                <Bar dataKey="deductionFuture" name="天引き(予定)" stackId="a" fill="#FF4757" fillOpacity={0.5} radius={[6, 6, 0, 0]} />
+                <Bar dataKey="netBaseEarned" name="手取り(確定)" stackId="a" fill="var(--trend-net)" />
+                <Bar dataKey="allowanceEarned" name="手当(確定)" stackId="a" fill="var(--trend-allowance)" />
+                <Bar dataKey="deductionEarned" name="天引き(確定)" stackId="a" fill="var(--trend-deduction)" radius={hasFutureTrendData ? [0, 0, 0, 0] : [6, 6, 0, 0]} />
+                <Bar dataKey="netBaseFuture" name="手取り(予定)" stackId="a" fill="var(--trend-net)" fillOpacity={0.5} />
+                <Bar dataKey="allowanceFuture" name="手当(予定)" stackId="a" fill="var(--trend-allowance)" fillOpacity={0.5} />
+                <Bar dataKey="deductionFuture" name="天引き(予定)" stackId="a" fill="var(--trend-deduction)" fillOpacity={0.5} radius={[6, 6, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -750,7 +750,7 @@ export function AnalysisView({ shifts }: Props) {
 
       {subTab === 'cumulative' && (
         <div className={styles.chartContainer}>
-          <h3 className={styles.chartTitle}>過去６ヶ月 労働時間推移</h3>
+          <h3 className={styles.chartTitle}>過去6か月の勤務時間</h3>
           <div className={styles.chartTapTarget} style={{ height: 250 }}>
             <button
               type="button"

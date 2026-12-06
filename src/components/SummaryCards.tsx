@@ -1,18 +1,21 @@
-import { memo, useMemo, useState } from 'react';
+import { memo, useMemo } from 'react';
+import type { CSSProperties } from 'react';
 import styles from "@/app/page.module.css";
 import type { Shift } from "@/lib/store";
 import { calculateShiftSalary } from "@/lib/calc";
 import { format } from 'date-fns';
-import { StatCard } from "./StatCard";
 
 interface SummaryProps {
   currentDate: Date;
   shifts: Shift[];
 }
 
-export const SummaryCards = memo(function SummaryCards({ currentDate, shifts }: SummaryProps) {
-  const [isExpanded, setIsExpanded] = useState(false);
+type MeterStyle = CSSProperties & { "--earned": string };
 
+const yen = (value: number) => `¥${value.toLocaleString()}`;
+
+/** This month's pay so far against the month-end projection, as one sentence and one bar. */
+export const SummaryCards = memo(function SummaryCards({ currentDate, shifts }: SummaryProps) {
   const { totalHours, totalSalary, monthEndHours, monthEndEstimate } = useMemo(() => {
     const monthPrefix = format(currentDate, "yyyy-MM");
     const todayStr = format(new Date(), "yyyy-MM-dd");
@@ -40,34 +43,40 @@ export const SummaryCards = memo(function SummaryCards({ currentDate, shifts }: 
     return { totalHours, totalSalary, monthEndHours, monthEndEstimate };
   }, [currentDate, shifts]);
 
-  const monthLabel = format(currentDate, "M月");
-  const toggle = () => setIsExpanded(prev => !prev);
+  const target = Math.max(monthEndEstimate, totalSalary);
+  const ratio = target > 0 ? totalSalary / target : 0;
+  const meterStyle: MeterStyle = { "--earned": `${Math.round(ratio * 1000) / 10}%` };
+  const isEmpty = target === 0;
+  const isComplete = !isEmpty && totalSalary >= monthEndEstimate;
 
   return (
-    <div
-      className={`${styles.analysisGrid} ${styles.summaryInteractive}`}
-      onClick={toggle}
-      role="button"
-      tabIndex={0}
-      aria-expanded={isExpanded}
-      aria-label="労働時間と給与の詳細を展開"
-      onKeyDown={(e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          toggle();
-        }
-      }}
-    >
-      <StatCard
-        label={`${monthLabel} 労働時間`}
-        value={<>{totalHours.toFixed(1)}<span className={styles.valueUnit}>h</span></>}
-        detail={isExpanded && `月末見込 ${monthEndHours.toFixed(1)}h`}
-      />
-      <StatCard
-        label={`${monthLabel} 給与実績`}
-        value={`¥${totalSalary.toLocaleString()}`}
-        detail={isExpanded && `月末見込 ¥${monthEndEstimate.toLocaleString()}`}
-      />
-    </div>
+    <section className={styles.payMeter} aria-label={`${format(currentDate, "M月")}の給与`}>
+      <div className={styles.payFigures}>
+        <div className={styles.payEarned}>
+          <span className={styles.payAmount}>{yen(totalSalary)}</span>
+          <span className={styles.payCaption}>
+            {isEmpty ? "まだ勤務がありません" : `${totalHours.toFixed(1)}時間ぶん`}
+          </span>
+        </div>
+        {!isEmpty && !isComplete && (
+          <div className={styles.payProjected}>
+            <span className={styles.payProjectedAmount}>{yen(monthEndEstimate)}</span>
+            <span className={styles.payCaption}>月末見込み {monthEndHours.toFixed(1)}時間</span>
+          </div>
+        )}
+      </div>
+      <div
+        className={styles.payBar}
+        style={meterStyle}
+        role="meter"
+        aria-valuemin={0}
+        aria-valuemax={target}
+        aria-valuenow={totalSalary}
+        aria-label="月末見込みに対する現在の給与"
+      >
+        <span className={styles.payBarFill} />
+      </div>
+      {isEmpty && <p className={styles.payHint}>カレンダーの日付をタップすると、シフトを追加できます。</p>}
+    </section>
   );
 });

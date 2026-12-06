@@ -3,11 +3,10 @@ import { format, startOfMonth, endOfMonth, eachDayOfInterval, isSameMonth, isSam
 import styles from "@/app/page.module.css";
 import type { Shift, Settings } from "@/lib/store";
 import { calculateShiftSalary } from "@/lib/calc";
-import { MonthSwitcher } from "./MonthSwitcher";
+import { DayRibbon } from "./DayRibbon";
 
 interface CalendarProps {
   currentDate: Date;
-  setCurrentDate: (date: Date) => void;
   shifts: Shift[];
   settings: Settings;
   onDateClick: (date: Date) => void;
@@ -15,7 +14,13 @@ interface CalendarProps {
 
 const weekDays = ["日", "月", "火", "水", "木", "金", "土"];
 
-export const Calendar = memo(function Calendar({ currentDate, setCurrentDate, shifts, settings, onDateClick }: CalendarProps) {
+/** Fits a payday total into a narrow cell: ¥8,400 stays as is, ¥70,150 becomes ¥7.0万. */
+function formatCompactYen(value: number) {
+  if (value < 10000) return `¥${value.toLocaleString()}`;
+  return `¥${(Math.floor(value / 1000) / 10).toFixed(1)}万`;
+}
+
+export const Calendar = memo(function Calendar({ currentDate, shifts, settings, onDateClick }: CalendarProps) {
   const { monthStart, days, shiftsByDate, actualPayday, prevMonthSalary } = useMemo(() => {
     const monthStart = startOfMonth(currentDate);
     const monthEnd = endOfMonth(monthStart);
@@ -46,8 +51,6 @@ export const Calendar = memo(function Calendar({ currentDate, setCurrentDate, sh
 
   return (
     <div className={styles.calendarContainer}>
-      <MonthSwitcher month={currentDate} onChange={setCurrentDate} />
-
       <div className={styles.grid}>
         {weekDays.map((d, idx) => (
           <div
@@ -77,27 +80,36 @@ export const Calendar = memo(function Calendar({ currentDate, setCurrentDate, sh
             );
           }
 
+          const isPayday = actualPayday !== null && isSameDay(day, actualPayday);
+          const label = [
+            format(day, "M月d日"),
+            shift ? `${shift.startTime}から${shift.endTime}${shift.isTentative ? "（仮）" : ""}` : "シフトなし",
+            isPayday ? `給与日 ${prevMonthSalary.toLocaleString()}円` : "",
+          ].filter(Boolean).join("、");
+
           return (
             <button
               type="button"
               key={day.toISOString()}
               onClick={() => onDateClick(day)}
-              className={`${styles.dayCell} ${isToday ? styles.today : ""} ${shift ? styles.hasShift : ""} ${shift?.isTentative ? styles.tentativeShift : ""} ${dayOfWeek === 0 ? styles.sunCell : dayOfWeek === 6 ? styles.satCell : ""}`}
+              aria-label={label}
+              className={`${styles.dayCell} ${isToday ? styles.today : ""} ${shift ? styles.hasShift : ""} ${shift?.isTentative ? styles.tentativeShift : ""} ${isPayday ? styles.paydayCell : ""} ${dayOfWeek === 0 ? styles.sunCell : dayOfWeek === 6 ? styles.satCell : ""}`}
             >
-              <span className={`${styles.dayNumber} ${isToday ? styles.todayNumber : ""}`}>
-                {format(day, "d")}
-              </span>
+              <span className={styles.dayNumber}>{format(day, "d")}</span>
               {shift && (
-                <div className={styles.shiftIndicator}>
-                  <span className={styles.shiftTimeText}>{shift.startTime}</span>
-                  <span className={styles.shiftTimeText}>{shift.endTime}</span>
+                <>
+                  <DayRibbon startTime={shift.startTime} endTime={shift.endTime} tentative={shift.isTentative} className={styles.cellRibbon} />
+                  <span className={styles.shiftIndicator}>
+                    <span className={styles.shiftTimeText}>{shift.startTime}</span>
+                    <span className={styles.shiftTimeText}>{shift.endTime}</span>
+                  </span>
                   {shift.isTentative && <span className={styles.tentativeDot}>仮</span>}
-                </div>
+                </>
               )}
-              {actualPayday && isSameDay(day, actualPayday) && (
-                <div className={styles.paydayIndicator} title={`給与日: ¥${prevMonthSalary.toLocaleString()}`}>
-                  ¥{prevMonthSalary.toLocaleString()}
-                </div>
+              {isPayday && (
+                <span className={styles.paydayIndicator}>
+                  {formatCompactYen(prevMonthSalary)}
+                </span>
               )}
             </button>
           );

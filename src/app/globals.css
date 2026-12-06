@@ -1,134 +1,158 @@
+/*
+ * 夜明け前の藍 (pre-dawn indigo) + 卵黄の照り (egg-wash glaze).
+ * Bakery shifts start before sunrise: indigo is the working ink,
+ * the amber glaze is reserved for money (pay, payday, projections).
+ */
 :root {
-  /* Samsung One UI inspired flat & clean system */
-  --background: #f3f5f8;
+  /* Base */
+  --background: #eceef4;
   --surface: #ffffff;
   --surface-solid: #ffffff;
-  --surface-hover: #f6f8fb;
-  --surface-active: #eaedf2;
+  --surface-hover: #f5f6fa;
+  --surface-active: #e6e8f1;
   --surface-elevated: #ffffff;
-  --primary: #0072de;
-  --primary-hover: #0063c6;
-  --primary-variant: #ebf3fd;
-  --primary-glow: rgba(0, 114, 222, 0.16);
-  --on-primary: #ffffff;
-  --secondary: #6c5ce7;
-  --success: #00c48c;
-  --warning: #ff8a00;
-  --error: #ff4757;
-  --text-main: #111418;
-  --text-muted: #5f6979;
-  --text-sub: #8c97a8;
-  --border: rgba(17, 20, 24, 0.07);
-  --border-light: rgba(17, 20, 24, 0.04);
-  --shadow-card: 0 1px 4px rgba(0, 0, 0, 0.03), 0 1px 2px rgba(0, 0, 0, 0.02);
-  --shadow-card-hover: 0 6px 18px rgba(18, 38, 63, 0.08);
-  --shadow-floating: 0 10px 30px rgba(18, 38, 63, 0.12);
-  --segmented-control-bg: #e8ebf0;
-  --segmented-control-border: transparent;
-  --segmented-control-active: #ffffff;
-  --segmented-control-active-text: #0072de;
-  --chart-axis: #8c97a8;
-  --chart-cursor: rgba(0, 114, 222, 0.05);
 
-  /* Calendar & status colors */
-  --cell-bg: #f6f8fb;
-  --cell-hover: #eef2f7;
-  --shift-cell-bg: rgba(0, 114, 222, 0.06);
-  --shift-cell-border: rgba(0, 114, 222, 0.14);
-  --shift-pill-bg: rgba(0, 114, 222, 0.12);
-  --shift-pill-text: #0063c6;
-  --tentative-cell-bg: rgba(255, 138, 0, 0.07);
-  --tentative-cell-border: rgba(255, 138, 0, 0.22);
-  --tentative-pill-bg: rgba(255, 138, 0, 0.16);
-  --tentative-pill-text: #b35c00;
-  --tentative-badge-bg: #fff0d6;
-  --tentative-badge-text: #a45d00;
-  --payday-bg: #fff2cc;
-  --payday-text: #8c6100;
-  --subtle-fill: rgba(20, 23, 28, 0.025);
-  --subtle-fill-strong: rgba(20, 23, 28, 0.05);
+  /* Ink (primary) */
+  --primary: #2b2f74;
+  --primary-hover: #222661;
+  --primary-variant: #e4e6f6;
+  --primary-glow: rgba(43, 47, 116, 0.22);
+  --on-primary: #ffffff;
+  --secondary: #2b2f74;
+
+  /* Glaze (money) */
+  --glaze: #e3a01b;
+  --glaze-soft: #fbefd2;
+  --glaze-ink: #6b4500;
+
+  --success: #2f9e7a;
+  --warning: #e3a01b;
+  --error: #d23f4b;
+
+  /* Text */
+  --text-main: #1a1c36;
+  --text-muted: #5d6083;
+  --text-sub: #8a8daa;
+  --sunday: #d23f4b;
+  --saturday: #4a58c8;
+
+  --border: rgba(26, 28, 54, 0.09);
+  --border-light: rgba(26, 28, 54, 0.05);
+  --shadow-card: 0 1px 0 rgba(26, 28, 54, 0.04);
+  --shadow-floating: 0 12px 32px rgba(26, 28, 54, 0.16);
+
+  /* Day ribbon: the 0–24h track drawn in each calendar cell */
+  --ribbon-track: rgba(43, 47, 116, 0.1);
+  --ribbon-fill: #2b2f74;
+  --ribbon-tentative: #8a8daa;
+
+  /* Time-of-day series (analysis) */
+  --tod-morning: #e3a01b;
+  --tod-afternoon: #5b86d6;
+  --tod-night: #2b2f74;
+  --trend-net: #2b2f74;
+  --trend-allowance: #2f9e7a;
+  --trend-deduction: #d23f4b;
+
+  --chart-axis: #8a8daa;
+  --chart-cursor: rgba(43, 47, 116, 0.06);
+
+  /* Calendar */
+  --cell-bg: #f4f5f9;
+  --cell-hover: #e9ebf3;
 
   /* Inputs, sheets & navigation */
-  --input-bg: #f6f8fb;
-  --toggle-off: #dbe0ea;
+  --input-bg: #f2f3f8;
+  --toggle-off: #d5d8e6;
   --toggle-thumb: #ffffff;
-  --handle: #d3d9e2;
-  --overlay: rgba(14, 18, 24, 0.42);
-  --nav-bg: rgba(255, 255, 255, 0.86);
-  --tooltip-bg: rgba(255, 255, 255, 0.94);
+  --handle: #cfd2e2;
+  --overlay: rgba(20, 22, 47, 0.45);
+  --nav-bg: #1f2257;
+  --nav-text: #a9acd6;
+  --nav-active: #ffffff;
+  --tooltip-bg: #ffffff;
+  --segment-active: #ffffff;
 
-  /* Curvature scale */
-  --radius-xs: 8px;
-  --radius-sm: 14px;
-  --radius-md: 20px;
-  --radius-lg: 26px;
-  --radius-xl: 32px;
+  /* Shape */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
   --radius-pill: 9999px;
 
+  /* Type */
+  --font-text-stack: var(--font-text), "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", sans-serif;
+  --font-figure-stack: var(--font-figure), var(--font-text), "Hiragino Sans", sans-serif;
+
   /* Motion */
-  --ease-spring: cubic-bezier(0.2, 0.9, 0.3, 1);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-spring: cubic-bezier(0.2, 0.9, 0.3, 1);
 
   color-scheme: light dark;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0b0d12;
-    --surface: #151922;
-    --surface-solid: #151922;
-    --surface-hover: #1b202a;
-    --surface-active: #232937;
-    --surface-elevated: #191d27;
-    --primary: #3b93f7;
-    --primary-hover: #5aa6ff;
-    --primary-variant: #15253a;
-    --primary-glow: rgba(59, 147, 247, 0.24);
-    --on-primary: #ffffff;
-    --secondary: #8f80ff;
-    --success: #12d39b;
-    --warning: #ffa126;
-    --error: #ff6370;
-    --text-main: #eef1f6;
-    --text-muted: #98a2b3;
-    --text-sub: #6f7a8c;
-    --border: rgba(255, 255, 255, 0.07);
-    --border-light: rgba(255, 255, 255, 0.04);
-    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3);
-    --shadow-card-hover: 0 10px 28px rgba(0, 0, 0, 0.45);
-    --shadow-floating: 0 16px 44px rgba(0, 0, 0, 0.55);
-    --segmented-control-bg: #171b24;
-    --segmented-control-border: rgba(255, 255, 255, 0.05);
-    --segmented-control-active: #262c39;
-    --segmented-control-active-text: #7fbaff;
-    --chart-axis: #7a8698;
-    --chart-cursor: rgba(59, 147, 247, 0.08);
+    --background: #14162f;
+    --surface: #1c1f40;
+    --surface-solid: #1c1f40;
+    --surface-hover: #23274d;
+    --surface-active: #2a2e58;
+    --surface-elevated: #20234a;
 
-    --cell-bg: rgba(255, 255, 255, 0.028);
-    --cell-hover: rgba(255, 255, 255, 0.06);
-    --shift-cell-bg: rgba(59, 147, 247, 0.1);
-    --shift-cell-border: rgba(59, 147, 247, 0.24);
-    --shift-pill-bg: rgba(59, 147, 247, 0.2);
-    --shift-pill-text: #9ccbff;
-    --tentative-cell-bg: rgba(255, 161, 38, 0.08);
-    --tentative-cell-border: rgba(255, 161, 38, 0.26);
-    --tentative-pill-bg: rgba(255, 161, 38, 0.2);
-    --tentative-pill-text: #ffc46e;
-    --tentative-badge-bg: rgba(255, 161, 38, 0.18);
-    --tentative-badge-text: #ffbb5c;
-    --payday-bg: rgba(255, 214, 10, 0.16);
-    --payday-text: #ffd84d;
-    --subtle-fill: rgba(255, 255, 255, 0.03);
-    --subtle-fill-strong: rgba(255, 255, 255, 0.07);
+    --primary: #aab2ff;
+    --primary-hover: #c2c8ff;
+    --primary-variant: #2a2e5e;
+    --primary-glow: rgba(170, 178, 255, 0.3);
+    --on-primary: #14162f;
+    --secondary: #aab2ff;
 
-    --input-bg: #1f2430;
-    --toggle-off: #3a4150;
-    --toggle-thumb: #f0f4f9;
-    --handle: #454c5b;
-    --overlay: rgba(0, 0, 0, 0.62);
-    --nav-bg: rgba(23, 27, 36, 0.86);
-    --tooltip-bg: rgba(29, 34, 44, 0.96);
+    --glaze: #f5b93c;
+    --glaze-soft: rgba(245, 185, 60, 0.16);
+    --glaze-ink: #ffd27a;
+
+    --success: #4cc79e;
+    --warning: #f5b93c;
+    --error: #ff7380;
+
+    --text-main: #ecedfa;
+    --text-muted: #a3a6cb;
+    --text-sub: #767aa3;
+    --sunday: #ff8b95;
+    --saturday: #9aa6ff;
+
+    --border: rgba(236, 237, 250, 0.09);
+    --border-light: rgba(236, 237, 250, 0.05);
+    --shadow-card: none;
+    --shadow-floating: 0 16px 40px rgba(0, 0, 0, 0.5);
+
+    --ribbon-track: rgba(170, 178, 255, 0.14);
+    --ribbon-fill: #aab2ff;
+    --ribbon-tentative: #767aa3;
+
+    --tod-morning: #f5b93c;
+    --tod-afternoon: #7aa2f0;
+    --tod-night: #aab2ff;
+    --trend-net: #aab2ff;
+    --trend-allowance: #4cc79e;
+    --trend-deduction: #ff7380;
+
+    --chart-axis: #767aa3;
+    --chart-cursor: rgba(170, 178, 255, 0.08);
+
+    --cell-bg: rgba(236, 237, 250, 0.035);
+    --cell-hover: rgba(236, 237, 250, 0.08);
+
+    --input-bg: #262a52;
+    --toggle-off: #3a3e6a;
+    --toggle-thumb: #ecedfa;
+    --handle: #464a78;
+    --overlay: rgba(6, 7, 20, 0.62);
+    --nav-bg: #2a2e5e;
+    --nav-text: #8f93c4;
+    --nav-active: #ffffff;
+    --tooltip-bg: #262a52;
+    --segment-active: #3a3e72;
 
     color-scheme: dark;
   }
@@ -149,9 +173,10 @@ body {
   min-height: 100vh;
   background: var(--background);
   color: var(--text-main);
-  font-family: "Samsung Sans", "SamsungOne", "One UI Sans", -apple-system, BlinkMacSystemFont, "Roboto", "Segoe UI", "Noto Sans JP", "Hiragino Sans", sans-serif;
-  line-height: 1.5;
-  letter-spacing: -0.012em;
+  font-family: var(--font-text-stack);
+  font-weight: 500;
+  line-height: 1.6;
+  font-feature-settings: "palt";
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -161,6 +186,10 @@ body {
 .recharts-surface,
 .recharts-surface * {
   outline: none !important;
+}
+
+.recharts-text {
+  font-family: var(--font-figure-stack);
 }
 
 a {
@@ -181,10 +210,8 @@ button {
   color: inherit;
 }
 
-button:focus-visible,
-input:focus-visible,
-textarea:focus-visible {
-  outline: 3px solid var(--primary-glow);
+:focus-visible {
+  outline: 2px solid var(--primary);
   outline-offset: 2px;
 }
 
@@ -200,13 +227,13 @@ textarea:focus-visible {
 ::-webkit-scrollbar-thumb {
   border: 2px solid transparent;
   border-radius: var(--radius-pill);
-  background: rgba(0, 0, 0, 0.18);
+  background: rgba(26, 28, 54, 0.2);
   background-clip: padding-box;
 }
 
 @media (prefers-color-scheme: dark) {
   ::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.2);
+    background: rgba(236, 237, 250, 0.2);
     background-clip: padding-box;
   }
 }

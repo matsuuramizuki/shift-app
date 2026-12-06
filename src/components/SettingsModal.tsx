@@ -74,18 +74,18 @@ export function SettingsModal({ userId, settings, onClose, onSave, onSignOut }: 
 
       {error && <div className={styles.errorText}>{error}</div>}
 
-      <div className={styles.inputGroup}>
-        <label>基本時給 (円)</label>
+      <label className={styles.inputGroup}>
+        <span className={styles.inputLabel}>基本時給（円）</span>
         <input 
           type="number" 
           inputMode="numeric" 
           value={wage} 
           onChange={e => setWage(e.target.value)} 
         />
-      </div>
+      </label>
 
-      <div className={styles.inputGroup}>
-        <label>給与日 (1〜31日 / 空白で未設定)</label>
+      <label className={styles.inputGroup}>
+        <span className={styles.inputLabel}>給与日（1〜31、空欄で表示しない）</span>
         <input 
           type="number" 
           inputMode="numeric" 
@@ -95,22 +95,22 @@ export function SettingsModal({ userId, settings, onClose, onSave, onSignOut }: 
           onChange={e => setPaydayStr(e.target.value)} 
           placeholder="例: 25"
         />
-      </div>
+      </label>
 
       <p className={styles.settingsNote}>
-        ※時給を変更しても、すでに保存されている過去のシフトの給与は変わりません。未来の新しいシフトに適用されます。<br/>
-        ※給与日を設定すると、カレンダーのその日に前月の給与合計が表示されます。
+        時給を変えても、保存済みのシフトの給与は変わりません。新しく追加するシフトから適用されます。<br />
+        給与日を設定すると、カレンダーのその日に前月分の給与合計が表示されます。
       </p>
 
       <button className={styles.btnPrimary} onClick={handleSave} disabled={isSaving}>
-        {isSaving ? "保存中..." : "保存する"}
+        {isSaving ? "保存中…" : "設定を保存"}
       </button>
 
       <hr className={styles.divider} />
 
       <div className={styles.calendarSection}>
         <h3 className={styles.calendarTitle}>
-          <CalendarDays size={16} /> カレンダー連携 (iCal)
+          <CalendarDays size={16} /> カレンダーに同期
         </h3>
         <p className={styles.calendarDescription}>
           GoogleカレンダーやiPhoneカレンダーの「URLで追加（照会）」に設定すると、シフトが自動同期されます。
